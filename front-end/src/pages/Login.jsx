@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { api } from '../api';
 import { useAuth } from '../auth';
-import { nowIso } from '../utils';
-import FormField from '../components/FormField';
 
 export default function Login() {
   const { login } = useAuth();
@@ -22,32 +20,35 @@ export default function Login() {
 
       // record the login for the analytics (students only)
       if (role === 'student') {
-        await api.create('login-activities', {
-          student: { id: u.id },
-          loginTime: nowIso(),
-        });
+        const loginTime = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+          .toISOString()
+          .slice(0, 19);
+        await api.create('login-activities', { student: { id: u.id }, loginTime });
       }
-      login({ id: u.id, fullName: u.fullName, email: u.email, role });
-      navigate('/');
+      login({ id: u.id, fullName: u.fullName, role });
+      navigate('/', { replace: true }); // replace: Back should not return to a finished login form
     } catch (err) {
       setError(err.message);
     }
   };
 
   return (
-    <div className="login">
-      <form className="card" onSubmit={submit}>
-        <h1>OpenMinded</h1>
-        <select value={role} onChange={(e) => setRole(e.target.value)}>
-          <option value="student">Student</option>
-          <option value="teacher">Teacher</option>
-          <option value="admin">Administrator</option>
-        </select>
-        <FormField placeholder="Email" value={email} onChange={setEmail} />
-        <FormField type="password" placeholder="Password" value={password} onChange={setPassword} />
-        {error && <p className="error">{error}</p>}
-        <button type="submit">Log in</button>
-      </form>
-    </div>
+    <form className="login" onSubmit={submit}>
+      <h1>OpenMinded</h1>
+      <select value={role} onChange={(e) => setRole(e.target.value)}>
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="admin">Administrator</option>
+      </select>
+      <input placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+      <input
+        type="password"
+        placeholder="Password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      {error && <p className="error">{error}</p>}
+      <button type="submit">Log in</button>
+    </form>
   );
 }
