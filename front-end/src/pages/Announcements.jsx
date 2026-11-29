@@ -1,6 +1,11 @@
 import Placeholder from '../components/Placeholder';
+import { useAuth } from '../auth';
+import StudentAnnouncements from './student/StudentAnnouncements';
 
 export default function Announcements() {
+  const { user } = useAuth();
+  if (user.role === 'student') return <StudentAnnouncements />;
+
   return (
     <Placeholder
       title="Announcements"

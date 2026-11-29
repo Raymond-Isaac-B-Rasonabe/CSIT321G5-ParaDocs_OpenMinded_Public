@@ -2,6 +2,8 @@ import { Link, Navigate, Route, Routes } from 'react-router';
 import { useAuth } from './auth';
 import Layout from './Layout';
 import Login from './pages/Login';
+import Signup from './pages/Signup';
+import StudentDashboard from './pages/student/Dashboard';
 import Dashboard from './pages/teacher/Dashboard';
 import StudentDetail from './pages/teacher/StudentDetail';
 import Scores from './pages/teacher/Scores';
@@ -16,7 +18,7 @@ function Home() {
   const { user } = useAuth();
   const to = {
     teacher: '/teacher/dashboard',
-    student: '/student/scores',
+    student: '/student/dashboard',
     admin: '/admin/users',
   }[user.role];
   return <Navigate to={to} replace />;
@@ -35,11 +37,13 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/teacher/dashboard" element={<Dashboard />} />
         <Route path="/teacher/dashboard/:sectionId" element={<Dashboard />} />
         <Route path="/teacher/students/:id" element={<StudentDetail />} />
+        <Route path="/student/dashboard" element={<StudentDashboard />} />
         <Route path="/teacher/scores" element={<Scores />} />
         <Route path="/student/scores" element={<MyScores />} />
         <Route path="/announcements" element={<Announcements />} />
