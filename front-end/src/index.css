@@ -1,1 +1,5 @@
 @import "tailwindcss"
+
+aside a { color: #cbd5e1; text-decoration: none; padding: 8px 10px; border-radius: 6px; }
+aside a.active { background: #334155; color: #fff; }
+td a { color: #4f46e5; }
