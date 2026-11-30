@@ -6,6 +6,7 @@ import Signup from './pages/Signup';
 import StudentDashboard from './pages/student/Dashboard';
 import Dashboard from './pages/teacher/Dashboard';
 import StudentDetail from './pages/teacher/StudentDetail';
+import TeacherStudents from './pages/teacher/Students';
 import Scores from './pages/teacher/Scores';
 import MyScores from './pages/student/MyScores';
 import Announcements from './pages/Announcements';
@@ -42,6 +43,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/teacher/dashboard" element={<Dashboard />} />
         <Route path="/teacher/dashboard/:sectionId" element={<Dashboard />} />
+        <Route path="/teacher/students" element={<TeacherStudents />} />
         <Route path="/teacher/students/:id" element={<StudentDetail />} />
         <Route path="/student/dashboard" element={<StudentDashboard />} />
         <Route path="/teacher/scores" element={<Scores />} />
