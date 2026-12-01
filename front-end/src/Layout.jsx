@@ -3,10 +3,11 @@ import { useAuth } from './auth';
 
 const NAV = {
   teacher: [
-    ['/teacher/dashboard', 'Class dashboard'],
+    ['/teacher/dashboard', 'Dashboard'],
     ['/teacher/scores', 'Scores'],
-    ['/announcements', 'Announcements'],
+    ['/teacher/students', 'Students'],
     ['/notes', 'Lesson notes'],
+    ['/announcements', 'Announcements'],
   ],
   student: [
     ['/student/dashboard', 'Dashboard'],
