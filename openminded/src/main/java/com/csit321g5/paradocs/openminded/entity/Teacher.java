@@ -18,4 +18,8 @@ public class Teacher {
     private String email;
 
     private String password;
+
+    private String employeeNumber;
+
+    private String department;
 }

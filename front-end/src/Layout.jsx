@@ -8,12 +8,14 @@ const NAV = {
     ['/teacher/students', 'Students'],
     ['/notes', 'Lesson notes'],
     ['/announcements', 'Announcements'],
+    ['/teacher/profile', 'Profile'],
   ],
   student: [
     ['/student/dashboard', 'Dashboard'],
     ['/student/scores', 'Scores'],
     ['/notes', 'Lesson notes'],
     ['/announcements', 'Announcements'],
+    ['/student/profile', 'Profile'],
   ],
   admin: [
     ['/admin/users', 'Users'],
