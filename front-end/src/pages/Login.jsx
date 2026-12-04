@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router'
+import { Navigate, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth'
 import BrandPanel from '../components/auth/BrandPanel'
 import RoleTabs from '../components/auth/RoleTabs'
@@ -115,13 +115,6 @@ export default function Login() {
               {loading ? 'Logging in…' : 'Log In'}
             </Button>
           </form>
-
-          <p className="mt-3 text-center text-sm">
-            No account?{' '}
-            <Link to="/signup" className="text-link underline">
-              Click here to sign up
-            </Link>
-          </p>
 
           <div className="mt-6">
             <PrivacyNote />

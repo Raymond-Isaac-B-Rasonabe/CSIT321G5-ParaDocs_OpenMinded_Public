@@ -2,7 +2,6 @@ import { Link, Navigate, Route, Routes } from 'react-router';
 import { useAuth } from './auth';
 import Layout from './Layout';
 import Login from './pages/Login';
-import Signup from './pages/Signup';
 import StudentDashboard from './pages/student/Dashboard';
 import StudentProfile from './pages/student/Profile';
 import Dashboard from './pages/teacher/Dashboard';
@@ -40,7 +39,6 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/teacher/dashboard" element={<Dashboard />} />
