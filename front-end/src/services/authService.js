@@ -57,13 +57,3 @@ export async function login({ email, password, role }) {
 
   return { id: found.id, fullName: found.fullName, email: found.email, role }
 }
-
-// Uses the existing CRUD endpoints: POST /students or POST /teachers
-export async function register({ fullName, email, password, role }) {
-  const resource = role === 'teacher' ? 'teachers' : 'students'
-  try {
-    return await api.create(resource, { fullName, email, password })
-  } catch (err) {
-    throw toAuthError(err, 'We couldn’t create your account. Try again in a moment.')
-  }
-}
