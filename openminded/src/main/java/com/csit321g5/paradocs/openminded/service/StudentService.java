@@ -34,7 +34,11 @@ public class StudentService {
     // UPDATE
     public Student putStudent(Long id, Student newDetails) {
         Student existing = getStudentById(id);
+        String password = existing.getPassword();
         BeanUtils.copyProperties(newDetails, existing, "id");
+        if (newDetails.getPassword() == null) {
+            existing.setPassword(password);
+        }
         return repo.save(existing);
     }
 
